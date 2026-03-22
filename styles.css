@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    overflow: hidden;
+    /* Evita scroll durante las animaciones y botones huyendo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+/* Efecto cristal muy pro */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 3rem 4rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    text-align: center;
+    max-width: 800px;
+    z-index: 10;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeIn 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #2c3e50;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    line-height: 1.2;
+}
+
+.romantic-text {
+    color: #d63031;
+}
+
+/* Botones */
+.btn-primary {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background: #6c5ce7;
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+    background: #5f27cd;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    position: relative;
+    height: 60px;
+    /* Mantiene la altura cuando btn-no se vuelva absoluto */
+}
+
+.btn-success {
+    background: #00b894;
+    font-size: 1.4rem;
+    padding: 1rem 3rem;
+}
+
+.btn-success:hover {
+    background: #00cec9;
+    box-shadow: 0 8px 20px rgba(0, 184, 148, 0.4);
+}
+
+.btn-danger {
+    background: #ff7675;
+    position: relative;
+    /* La magia de escapar la hacemos en JS, pero preparamos el transition */
+    transition: top 0.2s ease, left 0.2s ease, transform 0.2s ease;
+}
+
+/* Pantallas */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.active {
+    opacity: 1;
+    z-index: 5;
+}
+
+/* Imágenes graciosas a los lados */
+.side-images {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.side-img {
+    position: absolute;
+    bottom: -30px;
+    max-height: 400px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    opacity: 0.9;
+    border: 5px solid white;
+}
+
+.left-img {
+    left: 20px;
+    transform: rotate(5deg);
+    animation: float1 6s infinite ease-in-out;
+}
+
+.right-img {
+    right: 20px;
+    transform: rotate(-5deg);
+    animation: float2 7s infinite ease-in-out;
+}
+
+@keyframes float1 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(8deg);
+    }
+}
+
+@keyframes float2 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(-8deg);
+    }
+}
+
+/* Corazones voladores para el final */
+.heart {
+    position: absolute;
+    bottom: -100px;
+    background-color: #ff4757;
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    transform: rotate(-45deg);
+    animation: flyUp 4s forwards linear;
+    z-index: 2;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ff4757;
+}
+
+.heart::after {
+    top: 0;
+    left: 15px;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(-45deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.5) rotate(-45deg);
+        opacity: 0;
+    }
+}

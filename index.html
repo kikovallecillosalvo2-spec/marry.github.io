@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Marina ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="side-images">
+        <!-- Imágenes de los costados -->
+        <img src="file:///C:/Users/kikov/.gemini/antigravity/brain/fe5a432f-2a62-4fc8-9160-c57ffafe9eaf/media__1774138702274.png"
+            alt="Cara divertida" class="side-img left-img">
+        <img src="file:///C:/Users/kikov/.gemini/antigravity/brain/fe5a432f-2a62-4fc8-9160-c57ffafe9eaf/media__1774138722692.png"
+            alt="Perfil gamer" class="side-img right-img">
+    </div>
+
+    <!-- Pantalla 1: Inicio -->
+    <section id="screen-start" class="screen active">
+        <div class="card glass-effect">
+            <h1 class="romantic-text">Tengo una pregunta muy importante...</h1>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #555;">Haz click en el botón para descubrirla</p>
+            <button id="btn-start" class="btn-primary">Saber pregunta</button>
+        </div>
+    </section>
+
+    <!-- Pantalla 2: La Pregunta -->
+    <section id="screen-question" class="screen hidden">
+        <div class="card glass-effect relative-card">
+            <h1 class="romantic-text">Marina, ¿quieres casarte conmigo? 💍</h1>
+            <div class="buttons-container">
+                <button id="btn-yes" class="btn-primary btn-success">¡Sí, quiero!</button>
+                <button id="btn-no" class="btn-primary btn-danger">No</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalla 3: La Respuesta (+ Corazones) -->
+    <section id="screen-success" class="screen hidden">
+        <div class="card glass-effect">
+            <h1 class="romantic-text">¡Sabía que dirías que sí! ❤️</h1>
+            <p style="font-size: 1.5rem; margin-top: 1rem; color: #333;">Te amo muchísimo.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
